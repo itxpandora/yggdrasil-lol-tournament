@@ -1,0 +1,5 @@
+Poné acá las fotos de perfil, nombre en minúscula (png, jpg, jpeg o webp):
+YGG A: jorge, benja, soria, mato, manu
+YGG B: juan, mateo, martin, joaco, alex
+Ejemplo: jorge.png
+Si falta una foto, se muestra la inicial del player.

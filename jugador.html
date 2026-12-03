@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YGGDRASIL</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="players.js"></script>
+<script>
+  // Theme según el team del player, antes de pintar (evita parpadeo)
+  const _p = PLAYERS[new URLSearchParams(location.search).get('p')];
+  document.documentElement.className = _p && _p.team === 'b' ? 'kc' : 'geng';
+</script>
+</head>
+<body class="team player">
+<nav class="nav">
+  <a class="brand" href="index.html">YGGDRASIL</a>
+  <a class="switch" id="back" href="ygg-a.html">Volver al roster</a>
+</nav>
+<div id="app"></div>
+<footer id="foot"></footer>
+<script src="player.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 1.15rem/1.4 'Barlow Condensed','Arial Narrow',sans-serif;min-height:100vh;background:var(--bg);color:var(--tx);transition:opacity .35s}
+body.leaving{opacity:0}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.geng{--bg:#000;--bg2:#17130a;--ac:#c9a43a;--ac2:#f1e6bd;--tx:#eee9da;--mut:#8f8670}
+.kc{--bg:#04112b;--bg2:#0a2050;--ac:#00bfff;--ac2:#fff;--tx:#eef6ff;--mut:#7f9cc4}
+
+/* image slots: placeholder until a file is found */
+[data-img]{position:relative;overflow:hidden}
+[data-img]::before{content:attr(data-ph);position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:clamp(2.5rem,7vw,5rem);color:var(--ac);opacity:.45}
+[data-img].loaded::before{display:none}
+[data-img] img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* home: profile picker */
+.home{background:#141414;color:#fff}
+.home header{padding:26px 4vw;font-size:1.7rem;font-weight:800;letter-spacing:.2em}
+.picker{text-align:center;padding:9vh 4vw}
+.picker h1{font-weight:500;font-size:clamp(2.4rem,5.5vw,4rem);margin-bottom:3.5rem}
+.profiles{display:flex;gap:4vw;justify-content:center;flex-wrap:wrap}
+.profile{width:clamp(130px,19vw,190px);text-decoration:none;color:#808080;transition:color .2s}
+.avatar{aspect-ratio:1;border-radius:6px;border:3px solid transparent;margin-bottom:.8rem;transition:transform .2s,border-color .2s}
+.profile b{display:block;font-size:1.6rem;font-weight:600}
+.profile:hover,.profile:focus-visible{color:#fff}
+.profile:hover .avatar,.profile:focus-visible .avatar{border-color:#fff;transform:scale(1.06)}
+
+/* team pages */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:var(--bg)}
+.brand{font-weight:800;font-size:1.6rem;letter-spacing:.2em;text-decoration:none;color:var(--ac)}
+.switch{text-decoration:none;color:var(--ac2);border:2px solid var(--ac);padding:.3rem 1rem;transition:background .2s,color .2s}
+.switch:hover{background:var(--ac);color:var(--bg)}
+.hero{display:flex;align-items:center;gap:4vw;padding:7vh 5vw 9vh;background:var(--bg);overflow:hidden}
+.geng .hero{background:linear-gradient(115deg,transparent 56%,rgba(201,164,58,.16) 56% 57.5%,transparent 57.5% 61%,rgba(201,164,58,.08) 61% 68%,transparent 68%),var(--bg)}
+.kc .hero{background:radial-gradient(ellipse 55% 95% at 88% 50%,transparent 60%,rgba(0,191,255,.3) 60.5% 62%,transparent 62.5%),radial-gradient(ellipse 40% 70% at 88% 50%,transparent 60%,rgba(0,191,255,.18) 60.5% 62%,transparent 62.5%),var(--bg)}
+.logo{flex:none;width:clamp(130px,20vw,240px);aspect-ratio:1;border:3px solid var(--ac);box-shadow:0 0 0 8px var(--bg),0 0 0 10px var(--ac)}
+.kc .logo{border-radius:18px}
+.team h1{font-size:clamp(4.5rem,14vw,10rem);line-height:.88;font-weight:800;text-transform:uppercase;color:var(--ac2)}
+.tag{margin-top:1.2rem;font-size:1.7rem;color:var(--ac)}
+.hero h1{animation:wipe 1s cubic-bezier(.2,.8,.2,1) both}
+.hero .logo{animation:fade .8s .1s both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes fade{from{opacity:0}}
+main{padding:6vh 5vw 8vh}
+main h2{font-size:2.2rem;font-weight:700;margin-bottom:2.2rem;color:var(--ac2)}
+.roster{display:grid;grid-template-columns:repeat(5,1fr);gap:2.2vw}
+.card{text-align:center}
+.photo{aspect-ratio:3/4;margin-bottom:1rem;transition:transform .2s}
+.card:hover .photo{transform:translateY(-6px)}
+.geng .photo{clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%)}
+.kc .photo{aspect-ratio:1;border-radius:50%;border:3px solid var(--ac);box-shadow:0 0 0 6px var(--bg),0 0 0 8px rgba(0,191,255,.4)}
+.role{display:inline-block;padding:0 .8rem;font-weight:800;color:var(--bg);background:var(--ac)}
+.card h3{margin-top:.4rem;font-size:2.1rem;font-weight:700}
+footer{padding:2.5rem 5vw;color:var(--mut);border-top:1px solid var(--bg2)}
+@media(max-width:900px){.hero{flex-direction:column;text-align:center}.roster{grid-template-columns:repeat(2,1fr);gap:2rem 4vw}.card:last-child{grid-column:1/-1;justify-self:center;width:50%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* links del roster y página de player */
+.photo-link{display:block;position:relative;color:inherit;text-decoration:none}
+.photo-link::after{content:"Ver campeones";position:absolute;left:0;right:0;bottom:22%;text-align:center;font-weight:700;font-size:1.25rem;color:var(--ac2);text-shadow:0 0 8px #000,0 0 18px #000;opacity:0;transition:opacity .2s}
+.photo-link:hover::after,.photo-link:focus-visible::after{opacity:1}
+.player-hero .photo{flex:none;width:clamp(150px,22vw,260px);margin:0}
+.player-hero .role{font-size:1.4rem}
+.team .player-hero h1{font-size:clamp(3.5rem,11vw,7.5rem);margin-top:.3rem}
+.btn{display:inline-block;margin-top:1.6rem;padding:.7rem 1.6rem;background:var(--ac);color:var(--bg);font-size:1.3rem;font-weight:800;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--ac2)}
+.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.2vw;max-width:1100px}
+.champ{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--bg2);border-top:4px solid var(--ac);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
+.champ img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.champ::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,var(--bg))}
+.champ h3{position:absolute;left:1.2rem;bottom:1rem;z-index:1;font-size:2.6rem;font-weight:800;text-transform:uppercase;color:var(--ac2)}
+.tags{position:absolute;top:1rem;left:1rem;z-index:1;display:flex;gap:.4rem}
+.otp,.note{padding:0 .7rem;font-size:1.1rem;font-weight:800}
+.otp{background:var(--ac);color:var(--bg)}
+.note{background:rgba(0,0,0,.65);border:1px solid var(--ac);color:var(--ac2)}
+.kc .champ{clip-path:none;border:2px solid var(--ac);border-radius:20px}
+
+/* link a versus en el index y en el nav de los teams */
+.vs-link{display:inline-block;margin-top:3.5rem;padding:.5rem 1.5rem;border:2px solid #555;color:#aaa;font-size:1.3rem;font-weight:600;text-decoration:none;transition:color .2s,border-color .2s}
+.vs-link:hover,.vs-link:focus-visible{color:#fff;border-color:#fff}
+.navlinks{display:flex;gap:.8rem}
