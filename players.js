@@ -15,7 +15,7 @@ const PLAYERS = {
   manu: { team: 'a', name: 'Manu', role: 'SUPP', rank: 'Oro', riot: 'Pandora', champs: [
     { n: 'Milio', id: 'Milio' }, { n: 'Lulu', id: 'Lulu' }, { n: 'Yuumi', id: 'Yuumi' } ] },
   // ---- YGG B ----
-  juan: { team: 'b', name: 'Juan', role: 'TOP', rank: 'Diamante', riot: 'ElJoan', tag: 'LAS', champs: [
+  juan: { team: 'b', name: 'Juan', role: 'TOP', rank: 'Master', riot: 'ElJoan', tag: 'LAS', champs: [
     { n: 'Riven', id: 'Riven' }, { n: 'Vayne', id: 'Vayne' }, { n: 'Yasuo', id: 'Yasuo' } ] },
   mateo: { team: 'b', name: 'Mateo', role: 'JG', rank: 'Esmeralda', riot: 'papadepchero', champs: [
     { n: 'Pantheon', id: 'Pantheon' }, { n: 'Sion', id: 'Sion' }, { n: 'Maokai', id: 'Maokai' } ] },
