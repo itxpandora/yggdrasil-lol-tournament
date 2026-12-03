@@ -16,7 +16,7 @@ const PLAYERS = {
     { n: 'Milio', id: 'Milio' }, { n: 'Lulu', id: 'Lulu' }, { n: 'Yuumi', id: 'Yuumi' } ] },
   // ---- YGG B ----
   juan: { team: 'b', name: 'Juan', role: 'TOP', rank: 'Master', riot: 'ElJoan', tag: 'LAS', champs: [
-    { n: 'Riven', id: 'Riven' }, { n: 'Vayne', id: 'Vayne' }, { n: 'Yasuo', id: 'Yasuo' } ] },
+    { n: 'Riven', id: 'Riven' }, { n: 'Vayne', id: 'Vayne' }, { n: 'Gangplank', id: 'Gangplank' } ] },
   mateo: { team: 'b', name: 'Mateo', role: 'JG', rank: 'Esmeralda', riot: 'papadepchero', champs: [
     { n: 'Pantheon', id: 'Pantheon' }, { n: 'Sion', id: 'Sion' }, { n: 'Maokai', id: 'Maokai' } ] },
   martin: { team: 'b', name: 'Martin', role: 'MID', rank: 'Esmeralda', riot: '4444', champs: [
@@ -25,5 +25,5 @@ const PLAYERS = {
   joaco: { team: 'b', name: 'Joaco', role: 'ADC', rank: 'Oro', riot: 'Kaiv', champs: [
     { n: 'Samira', id: 'Samira', otp: true }, { n: 'Yunara', id: 'Yunara' }, { n: 'Caitlyn', id: 'Caitlyn' } ] },
   alex: { team: 'b', name: 'Alex', role: 'SUPP', rank: 'Master', riot: 'AleSze', champs: [
-    { n: 'Sivir', id: 'Sivir' }, { n: 'Pyke', id: 'Pyke' }, { n: 'Leona', id: 'Leona' } ] },
+    { n: 'Pyke', id: 'Pyke' }, { n: 'Leona', id: 'Leona' }, { n: 'Janna', id: 'Janna' } ] },
 };
